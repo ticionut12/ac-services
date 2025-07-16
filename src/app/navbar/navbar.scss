@@ -1,0 +1,43 @@
+.navbar {
+  background-color: #023e8a;
+  display: flex;
+  gap: 1rem;
+  padding: 0; /* remove navbar padding */
+  justify-content: center;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 3.5rem; /* fixed height for navbar */
+  margin: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+  align-items: stretch; /* stretch children (buttons) vertically */
+}
+
+.nav-button {
+  background-color: #03045e;
+  color: white;
+  border: none;
+  padding: 0 1.5rem; /* horizontal padding only */
+  font-size: 1rem;
+  border-radius: 0; /* no rounding for flush edges */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  height: 100%; /* fill navbar height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: lighten(#03045e, 15%);
+  }
+
+  &:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
