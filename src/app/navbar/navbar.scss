@@ -1,8 +1,12 @@
 .navbar {
-  background-color: #023e8a;
+  background: rgba(0, 0, 0, 0.4); // semi-transparent dark overlay
+  backdrop-filter: blur(15px);    // ✅ actual blur effect
+  -webkit-backdrop-filter: blur(8px); // Safari support
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+
   display: flex;
   gap: 1rem;
-  padding: 0; /* remove navbar padding */
+  padding: 0;
   justify-content: center;
 
   position: fixed;
@@ -10,20 +14,20 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 3.5rem; /* fixed height for navbar */
-  margin: 0;
-  box-sizing: border-box;
+  height: 3.5rem;
   z-index: 1000;
-  align-items: stretch; /* stretch children (buttons) vertically */
+
+  align-items: stretch;
 }
 
+
 .nav-button {
-  background-color: #03045e;
+  background:transparent;
   color: white;
   border: none;
   padding: 0 1.5rem; /* horizontal padding only */
   font-size: 1rem;
-  border-radius: 0; /* no rounding for flush edges */
+  border-radius: 2; /* no rounding for flush edges */
   cursor: pointer;
   transition: background-color 0.3s ease;
 
@@ -31,13 +35,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
+    border-radius: 8px;
+    transition: border-radius 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
   &:hover {
-    background-color: lighten(#03045e, 15%);
+    background-color: lighten(#0454bd, 15%);
+    color: black;
   }
 
-  &:focus {
-    outline: 2px solid white;
-    outline-offset: 2px;
-  }
 }

@@ -1,34 +1,62 @@
-<h2>Contact / Appointment Request</h2>
+<div class="appointment-wrapper">
+  <mat-card class="appointment-card">
+    <mat-card-title>Contact / Cerere programare</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Nume Prenume</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput type="text" formControlName="name" required />
+        </mat-form-field>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <label>
-    Name:
-    <input type="text" formControlName="name" required />
-  </label>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Telefon</mat-label>
+          <mat-icon matPrefix>phone</mat-icon>
+          <input
+            matInput
+            type="tel"
+            formControlName="phone"
+            required
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="15"
+            (keydown)="blockNonNumeric($event)"
+          />
+        </mat-form-field>
 
-  <label>
-    Phone Number:
-    <input type="tel" formControlName="phone" required />
-  </label>
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Address</mat-label>
+          <mat-icon matPrefix>home</mat-icon>
+          <input matInput type="text" formControlName="address" required />
+        </mat-form-field>
 
-  <label>
-    Message:
-    <textarea formControlName="message" required></textarea>
-  </label>
+        <mat-form-field appearance="fill" class="full-width fix-textarea-icon">
+          <mat-label>Mesaj</mat-label>
+          <mat-icon matPrefix>message</mat-icon>
+          <textarea
+            matInput
+            rows="4"
+            formControlName="message"
+            required
+            style="resize: none"
+          ></textarea>
+        </mat-form-field>
 
-  <button type="submit" [disabled]="submitting() || form.invalid">
-    {{ submitting() ? 'Sending...' : 'Send' }}
-  </button>
-</form>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="submitting() || form.invalid"
+        >
+          {{ submitting() ? "Sending..." : "Send" }}
+        </button>
 
-@if (submitted()) {
-  <div style="color: green; margin-top: 1rem;">
-    ✅ Message sent successfully!
-  </div>
-}
-
-@if (error()) {
-  <div style="color: red; margin-top: 1rem;">
-    ❌ {{ error() }}
-  </div>
-}
+        @if (submitted()) {
+        <div class="success-message">✅ Message sent successfully!</div>
+        } @if (error()) {
+        <div class="error-message">❌ {{ error() }}</div>
+        }
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

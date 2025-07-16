@@ -1,14 +1,7 @@
-import { provideRouter, Routes } from '@angular/router';
-import { Home } from './home/home';
-import { Appointment } from './appointment/appointment';
-import { Info } from './info/info';
+import { ApplicationConfig } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
 
-const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'appointment', component: Appointment },
-  { path: 'info', component: Info },
-];
-
-export const appConfig = {
+export const appConfig: ApplicationConfig = {
   providers: [provideRouter(routes)],
 };

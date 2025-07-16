@@ -1,29 +1,77 @@
-form {
+.appointment-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 500px;
-  margin-top: 1rem;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 1rem;
+  background: transparent;
+}
 
-  input, textarea {
-    padding: 0.5rem;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.appointment-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+
+  mat-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
   }
 
-  button {
-    padding: 0.75rem;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
 
-    &:disabled {
-      background-color: #aaa;
-      cursor: not-allowed;
-    }
+  .full-width {
+    width: 100%;
+  }
+
+button {
+  align-self: flex-end;
+  background-color: #4da6ff; // light blue
+  color: white;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #3399ff;
+    border-radius: 15px; // your rounded effect
+  }
+
+  &:disabled {
+    background-color: #8ac6ff;
+    color: #ffffff;
+    cursor: not-allowed;
+  }
+}
+
+.fix-textarea-icon {
+  mat-icon {
+    align-self: flex-start;  // aligns icon to top
+    margin-top: 0.3rem;      // adjust this value to visually center
+  }
+}
+
+  .success-message,
+  .error-message {
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  .success-message {
+    color: #00ff99;
+  }
+
+  .error-message {
+    color: #ff4444;
   }
 }

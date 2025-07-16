@@ -1,0 +1,46 @@
+.home-gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+padding: 6rem 2rem 2rem 2rem; // ✅ Add enough space to clear the navbar
+margin-top: 0;                // ✅ Remove margin if using padding
+}
+
+.image-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  max-width: 300px;
+  text-align: center;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  p {
+    margin: 1rem;
+    font-size: 1rem;
+    color: white;
+  }
+}
+.feature-list {
+  padding-left: 1.5rem;
+  margin-top: 2rem;
+  color: white;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  list-style: disc;
+
+  li {
+    margin-bottom: 0.75rem;
+  }
+}
