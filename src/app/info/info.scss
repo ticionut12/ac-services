@@ -1,0 +1,131 @@
+.profile-section {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: left;
+
+  img {
+    max-width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .profile-text {
+    flex: 1;
+
+    h2 {
+      color: #00bcd4;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+
+    .profile-text {
+      text-align: center;
+    }
+  }
+}
+
+
+.about-container {
+  padding: 120px 2rem 2rem;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  color: white;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.left-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+.right-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+
+  h2 {
+    margin-bottom: 1rem;
+    color: #00bcd4;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    line-height: 1.6;
+    display: inline-block;
+    text-align: left;
+  }
+
+  p {
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+.gallery-section {
+  text-align: center;
+
+  h2 {
+    color: #00bcd4;
+    margin-bottom: 1rem;
+  }
+
+  .photo-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 3 / 4; // ✅ maintains ratio while reducing height
+  object-fit: cover;   // ✅ trims excess and centers image
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+  }
+
+  @media (min-width: 768px) {
+    .photo-gallery {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+}
