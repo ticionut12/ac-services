@@ -1,46 +1,59 @@
 .home-gallery {
+  padding-top: 120px;     // already done ✔️
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 2rem;
-padding: 6rem 2rem 2rem 2rem; // ✅ Add enough space to clear the navbar
-margin-top: 0;                // ✅ Remove margin if using padding
+  align-items: flex-start; // 🔄 this is the key change
+  padding-left: 2rem;      // optional: adds space from the edge
+
+  @media (max-width: 768px) {
+    .image-card {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .feature-list {
+        padding-left: 1rem;
+        text-align: left;
+      }
+    }
+  }
 }
 
 .image-card {
+  display: flex;                  // make image and text sit side by side
+  flex-direction: row;           // image left, text right
+  align-items: flex-start;
   background-color: rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   overflow: hidden;
-  max-width: 300px;
-  text-align: center;
+  max-width: 800px;              // wider for side-by-side
+  width: 100%;
+  text-align: left;
   transition: transform 0.3s ease;
 
   &:hover {
-    transform: scale(1.05);
+    transform: scale(1.02);
   }
 
   img {
-    width: 100%;
+    width: 300px;                // fixed width for image
     height: auto;
     display: block;
+    border-radius: 0;            // optional: remove roundness
   }
 
-  p {
-    margin: 1rem;
-    font-size: 1rem;
+  .feature-list {
+    padding: 1rem 1.5rem;
     color: white;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    list-style: disc;
+    flex: 1;
   }
-}
-.feature-list {
-  padding-left: 1.5rem;
-  margin-top: 2rem;
-  color: white;
-  font-size: 0.8rem;
-  line-height: 1.6;
-  list-style: disc;
 
-  li {
+  .feature-list li {
     margin-bottom: 0.75rem;
   }
 }
