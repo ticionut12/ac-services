@@ -7,9 +7,10 @@
   padding: 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   text-align: left;
-
+  max-width: 9.5vw; // ✅ restricts the card width
+  margin-left: 18vw;
   img {
-    max-width: 180px;
+    max-width: 9.5vw;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
@@ -36,7 +37,6 @@
     }
   }
 }
-
 
 .about-container {
   padding: 120px 2rem 2rem;
@@ -98,34 +98,88 @@
     color: #00bcd4;
     margin-bottom: 1rem;
   }
-
-  .photo-gallery {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-
-img {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  aspect-ratio: 3 / 4; // ✅ maintains ratio while reducing height
-  object-fit: cover;   // ✅ trims excess and centers image
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-  margin: 0 auto;
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: scale(1.1);
-  }
+.gallery-section {
+  text-align: center;
+  max-width: 700px;   // ⬅️ keeps gallery card narrower
+  margin: 0 auto;     // ⬅️ centers it inside column
 }
 
-  }
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // 2 per row
+  gap: 1rem;
+  margin-top: 1rem;
 
-  @media (min-width: 768px) {
-    .photo-gallery {
-      flex-direction: row;
-      justify-content: center;
+  img {
+    width: 100vw;
+    height: 150px;     // ⬅️ make them smaller (try 150px or 180px)
+    object-fit: cover; // crop neatly
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.03);
     }
   }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; // stack 1 per row on mobile
+  }
 }
+
+
+.photo-gallery img {
+  outline: none;
+  user-select: none;       // prevents selecting the image
+  -webkit-user-drag: none; // optional: prevents dragging
+}
+
+}
+/* Lightbox styles */
+.lightbox {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  padding-top: 80px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 8px;
+}
+
+#lightbox-caption {
+  margin: 1rem auto;
+  text-align: center;
+  color: #ccc;
+  font-size: 0.9rem;
+  max-width: 80%;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 45px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #00bcd4;
+}
+

@@ -2,15 +2,7 @@
   <div class="left-column">
     <section class="profile-section">
   <img src="assets/images/accartoon.png" alt="Profil Instalator" />
-  <div class="profile-text">
-    <h2>Despre mine</h2>
-    <p>
-      Am 28 de ani și sunt instalator de aer condiționat cu experiență de peste 5 ani.
-      Lucrez în București și împrejurimi.
-    </p>
-  </div>
 </section>
-
     <section class="about-section">
       <h2>Tipuri de aparate instalate</h2>
       <ul>
@@ -34,33 +26,44 @@
 <div class="right-column">
 
 
-  <section class="about-section">
-    <h2>De ce să mă alegi</h2>
-    <ul>
-      <li>Instalări rapide și curate</li>
-      <li>Promptitudine și seriozitate</li>
-      <li>Consultanță gratuită</li>
-      <li>Feedback pozitiv de la clienți</li>
-    </ul>
-  </section>
+<section class="about-section gallery-section">
+  <h2>Lucrări efectuate</h2>
+
+  <img src="assets/images/accasa.jpg" alt="Montaj unitate Hyundai" (click)="openLightbox($event)" />
+  <img src="assets/images/acpompa.jpg" alt="Vidare cu pompă și manifold" (click)="openLightbox($event)" />
+  <img src="assets/images/acafara.jpg" alt="Unitate exterioară" (click)="openLightbox($event)" />
+<img src="assets/images/acdaewoo.jpg" alt="" (click)="openLightbox($event)"/>
+    <img src="assets/images/acgree.jpg" alt="" (click)="openLightbox($event)"/>
+    <img src="assets/images/acgreeclean.jpg" alt="" (click)="openLightbox($event)"/>
+    <img src="assets/images/aclg.jpg" alt="" (click)="openLightbox($event)"/>
+    <img src="assets/images/acperete.jpg" alt="" (click)="openLightbox($event)"/>
+    <img src="assets/images/acpereteinalt.jpg" alt="" (click)="openLightbox($event)"/>
+
+</section>
+
+<!-- Lightbox modal -->
+<div id="lightbox" class="lightbox" (click)="closeLightbox()">
+  <span class="close">&times;</span>
+  <img class="lightbox-content" [src]="lightboxSrc" />
+  <p id="lightbox-caption">{{ lightboxCaption }}</p>
+</div>
+
 
   <section class="about-section">
     <h2>Contact</h2>
     <p>
-      Mă poți contacta din secțiunea <strong>Programare</strong>, sau direct prin telefon sau email.
-    </p>
-    <p style="margin-top: 1rem;">
-      📞 <strong>+40 712 345 678</strong><br />
-      📧 <strong>trasnau.com</strong>
+      Mă poți contacta din secțiunea <strong>Programare</strong>.
+      Acolo răspund cel mai repede :) .
     </p>
   </section>
       <section class="about-section gallery-section">
   <h2>Lucrări efectuate</h2>
   <div class="photo-gallery">
-    <img src="assets/images/accasa.jpg" alt="Montaj unitate Hyundai" />
-    <img src="assets/images/acpompa.jpg" alt="Vidare cu pompă și manifold" />
+
+    
   </div>
 </section>
 </div>
+
 
 </div>
