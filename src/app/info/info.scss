@@ -92,18 +92,15 @@
   }
 }
 .gallery-section {
+  max-width: 700px;   // keep the gallery card narrower
+  margin: 0 auto;     // center it inside the column
   text-align: center;
 
   h2 {
     color: #00bcd4;
     margin-bottom: 1rem;
   }
-.gallery-section {
-  text-align: center;
-  max-width: 700px;   // ⬅️ keeps gallery card narrower
-  margin: 0 auto;     // ⬅️ centers it inside column
 }
-
 .photo-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr); // 2 per row
@@ -111,13 +108,14 @@
   margin-top: 1rem;
 
   img {
-    width: 100vw;
-    height: 150px;     // ⬅️ make them smaller (try 150px or 180px)
-    object-fit: cover; // crop neatly
+    width: 15vw;
+    height: 160px;     // keeps them small and consistent
+    object-fit: cover; // crops neatly instead of stretching
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
     cursor: pointer;
     user-select: none;
+    -webkit-user-drag: none;
     transition: transform 0.3s ease;
 
     &:hover {
@@ -126,7 +124,7 @@
   }
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr; // stack 1 per row on mobile
+    grid-template-columns: 1fr; // stack 1 per row on small screens
   }
 }
 
@@ -137,7 +135,7 @@
   -webkit-user-drag: none; // optional: prevents dragging
 }
 
-}
+
 /* Lightbox styles */
 .lightbox {
   display: none; /* Hidden by default */
